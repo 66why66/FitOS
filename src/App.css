@@ -170,3 +170,6 @@ html[dir="rtl"] .auth-card > .language-picker {
 .member-type-trainer{background:#30254b;color:#d0b8ff}.member-type-both{background:#163a34;color:#80e2b9}
 
 .offline-notice{position:sticky;top:0;z-index:30;padding:10px 16px;text-align:center;background:#4b351b;color:#ffe0a3;border-bottom:1px solid #9a6a2c;font-size:12px}
+
+/* Override the untouched Vite starter root constraints for the full-width dashboard. */
+#root{width:100%;max-width:none;margin:0;text-align:initial;border:0;min-height:100vh;display:block}
