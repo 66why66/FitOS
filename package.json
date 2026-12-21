@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "server": "node server/index.js",
-    "db:migrate": "node server/db/migrate.js"
+    "db:migrate": "node server/db/migrate.js",
+    "test:member-type": "node server/tests/member-type-contract.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
