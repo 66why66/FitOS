@@ -34,3 +34,6 @@ The app includes an installable PWA manifest and a service worker caching the pu
 
 ## Current scope
 The current implementation focuses on an independent foundation and the required member relationship field. Other navigation areas must not be presented as complete until workflows and server APIs are implemented and tested. Dashboard figures must remain sourced from actual database aggregates; no fabricated demo metrics.
+
+
+Source ZIPs are generated as GitHub Actions artifacts after the branch verification job passes.
