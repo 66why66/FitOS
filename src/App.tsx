@@ -38,6 +38,7 @@ type Member = {
   last_name: string;
   email: string | null;
   phone: string | null;
+  member_type: 'student' | 'trainer' | 'both';
   status: string;
   created_at: string;
 };
@@ -311,6 +312,7 @@ function App() {
           lastName: String(form.get('lastName') || '').trim(),
           email: String(form.get('email') || '').trim(),
           phone: String(form.get('phone') || '').trim(),
+          memberType: String(form.get('memberType') || ''),
         }),
       });
       setShowMemberForm(false);
@@ -482,6 +484,7 @@ function App() {
                 <label>{t("Last name")}<input name="lastName" required maxLength={100} /></label>
                 <label>{t("Email (optional)")}<input name="email" type="email" maxLength={255} /></label>
                 <label>{t("Phone (optional)")}<input name="phone" maxLength={40} /></label>
+                <label>{t("Member type")}<select name="memberType" required defaultValue=""><option value="" disabled>{t("Select member type")}</option><option value="student">{t("Student")}</option><option value="trainer">{t("Trainer")}</option><option value="both">{t("Both")}</option></select></label>
                 <button className="primary-button" disabled={busy} type="submit">{busy ? t('Saving…') : t('Save member')}</button>
               </form>
             </section>}
@@ -624,11 +627,12 @@ function MemberTable({ members }: { members: Member[] }) {
     return <div className="empty-state"><span>♙</span><strong>{t("No members found")}</strong><p>{t("Add a member or try a different search.")}</p></div>;
   }
   return <div className="table-wrap"><table>
-    <thead><tr><th>{t("MEMBER")}</th><th>{t("MEMBER ID")}</th><th>{t("EMAIL / PHONE")}</th><th>{t("STATUS")}</th></tr></thead>
+    <thead><tr><th>{t("MEMBER")}</th><th>{t("MEMBER ID")}</th><th>{t("EMAIL / PHONE")}</th><th>{t("Member type")}</th><th>{t("STATUS")}</th></tr></thead>
     <tbody>{members.map(member => <tr key={member.id}>
       <td><div className="member-cell"><div className="member-avatar">{(member.first_name[0] || '') + (member.last_name[0] || '')}</div><div><strong>{member.first_name} {member.last_name}</strong><small>Added {new Date(member.created_at).toLocaleDateString()}</small></div></div></td>
       <td>{member.member_no}</td>
       <td>{member.email || member.phone || '—'}{member.email && member.phone && <small className="cell-subtitle">{member.phone}</small>}</td>
+      <td><span className={`member-type-pill member-type-${member.member_type}`}>{t(member.member_type === 'student' ? 'Student' : member.member_type === 'trainer' ? 'Trainer' : 'Both')}</span></td>
       <td><span className={`status-pill ${member.status === 'active' ? 'status-active' : 'status-other'}`}>{member.status}</span></td>
     </tr>)}</tbody>
   </table></div>;
