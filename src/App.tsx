@@ -398,6 +398,7 @@ function App() {
 
   return (
     <div className="dashboard" dir={direction}>
+      {!online && <div className="offline-notice" role="status">{t("You are offline. Saved app files remain available; live data and changes need a connection.")}</div>}
       <aside className={`sidebar ${mobileMenu ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
           <div className="brand-symbol">F</div><span>FitOS</span>
