@@ -97,6 +97,13 @@ function App() {
     document.documentElement.lang = language;
     document.documentElement.dir = direction;
   }, [language, direction]);
+  const [online, setOnline] = useState(() => navigator.onLine);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };
+  }, []);
   const [user, setUser] = useState<User | null>(null);
   const [gym, setGym] = useState<Gym | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
