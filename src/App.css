@@ -168,3 +168,5 @@ html[dir="rtl"] .auth-card > .language-picker {
 .member-form select:focus{border-color:#22d3ee}
 .member-type-pill{display:inline-block;border-radius:20px;padding:5px 9px;font-size:9px;background:#1b3042;color:#a8d8ef;white-space:nowrap}
 .member-type-trainer{background:#30254b;color:#d0b8ff}.member-type-both{background:#163a34;color:#80e2b9}
+
+.offline-notice{position:sticky;top:0;z-index:30;padding:10px 16px;text-align:center;background:#4b351b;color:#ffe0a3;border-bottom:1px solid #9a6a2c;font-size:12px}
