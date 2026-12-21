@@ -1,4 +1,4 @@
-name: FitOS CI
+name: FitOS CI and Release ZIP
 
 on:
   push:
@@ -21,3 +21,14 @@ jobs:
       - run: npm run build
       - run: npm run lint
       - run: npm run test:member-type
+      - name: Package source ZIP
+        if: github.event_name == 'push' && github.ref == 'refs/heads/rebuild/fitos-independent-v1'
+        run: git archive --format=zip --output=FitOS-independent-v1.zip HEAD
+      - name: Upload source ZIP
+        if: github.event_name == 'push' && github.ref == 'refs/heads/rebuild/fitos-independent-v1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: FitOS-independent-v1
+          path: FitOS-independent-v1.zip
+          if-no-files-found: error
+          retention-days: 30
