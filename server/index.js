@@ -470,6 +470,7 @@ const memberCreateSchema = z.object({
     value => value === '' ? undefined : value,
     z.string().trim().min(3).max(40).optional()
   ),
+  memberType: z.enum(['student', 'trainer', 'both']),
 });
 
 // Dashboard values are calculated from this gym's database records.
@@ -528,7 +529,7 @@ app.get('/api/gym/dashboard', requireAuth, requireGym, asyncHandler(async (req, 
 // Recent members are always scoped to the authenticated gym.
 app.get('/api/gym/members', requireAuth, requireGym, asyncHandler(async (req, res) => {
   const result = await pool.query(
-    `SELECT id, member_no, first_name, last_name, email, phone,
+    `SELECT id, member_no, first_name, last_name, email, phone, member_type,
             status, created_at
      FROM members
      WHERE gym_id = $1
@@ -557,9 +558,9 @@ app.post('/api/gym/members', requireAuth, requireGym, asyncHandler(async (req, r
   try {
     const result = await pool.query(
       `INSERT INTO members
-         (gym_id, member_no, first_name, last_name, email, phone, status)
-       VALUES ($1, $2, $3, $4, $5, $6, 'active')
-       RETURNING id, member_no, first_name, last_name, email, phone,
+         (gym_id, member_no, first_name, last_name, email, phone, member_type, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'active')
+       RETURNING id, member_no, first_name, last_name, email, phone, member_type,
                  status, created_at`,
       [
         req.gymId,
@@ -568,6 +569,7 @@ app.post('/api/gym/members', requireAuth, requireGym, asyncHandler(async (req, r
         data.lastName,
         data.email?.toLowerCase() || null,
         data.phone || null,
+        data.memberType,
       ]
     );
 
